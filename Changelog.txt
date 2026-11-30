@@ -1,5 +1,19 @@
+1.1.0
+- burner minutes tile showed a wrong (negative) value between 00:00 and 01:00
+- boilervalues.txt is written once all values of a round are in (it was one minute behind),
+  and not before the first value has been received (no zeros after a restart)
+- values that have not been received are shown as "-" and written as null in boilervalues.txt
+  (an empty answer, a null sample or "unknown logger" used to show 0, 0.1 or NaN)
+- invalid answers no longer stop a refresh round, hanging requests are aborted after one minute
+- values on the tile are dimmed when no valid sample has been received for 10 minutes;
+  boilervalues.txt has the new fields measuredTime and dataStale
+- setting is stored in /mnt/data/tsc/boilerstatus.userSettings.json (the old file is still read)
+- dim state "%" and modulation row alignment fixed
+- texts are translatable, lang files now belong to this app (were copied from the clock app)
+- added README and logic tests (tests/run_tests.js)
+
 1.0.9
--fixed a bug introduced in version 1.0.8 which prevented the file boilerstatus.txt to be created
+-fixed a bug introduced in version 1.0.8 which prevented the file boilervalues.txt to be created
 
 1.0.8
 added a tile to show the number of minutes the boiler has been burning today (only for on/off controlled boilers)

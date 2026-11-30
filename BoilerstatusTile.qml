@@ -17,21 +17,24 @@ Tile {
     id: boilerStatusTile
     
     property bool dimState: screenStateController.dimmedColors
+    // values are dimmed when no valid sample has been received for a while
+    property real valueOpacity: app.dataStale ? 0.4 : 1.0
 	
 	onClicked: {
 		app.showPressureInDimState = !app.showPressureInDimState;
 		app.saveShowPressureInDimState();
 		if (app.showPressureInDimState) {
-			qdialog.showDialog(qdialog.SizeSmall, "Ketel status", "De tegel toont nu de waterdruk in de dim stand.\nDruk opnieuw op de tegel om te switchen naar het brander modulatie niveau in de dim stand." , "Sluiten");
+			qdialog.showDialog(qdialog.SizeSmall, qsTr("Ketel status"), qsTr("De tegel toont nu de waterdruk in de dim stand.\nDruk opnieuw op de tegel om te switchen naar het brander modulatie niveau in de dim stand."), qsTr("Sluiten"));
 		} else {
-			qdialog.showDialog(qdialog.SizeSmall, "Ketel status", "De tegel toont nu het brander modulatie niveau in de dim stand.\nDruk opnieuw op de tegel om te switchen naar de waterdruk in de dim stand." , "Sluiten");
+			qdialog.showDialog(qdialog.SizeSmall, qsTr("Ketel status"), qsTr("De tegel toont nu het brander modulatie niveau in de dim stand.\nDruk opnieuw op de tegel om te switchen naar de waterdruk in de dim stand."), qsTr("Sluiten"));
 		}
 	}
 
 	Text {  // r1 c1
 	    id: boilerStatusTileRoomTempSetpoint
 	    
-	    text: i18n.number( Number( app.roomTempSetpoint ), 1 )
+	    text: app.formatValue( app.roomTempSetpoint, 1 )
+	    opacity: valueOpacity
 	    anchors {
 		baseline: parent.top
 		baselineOffset: isNxt ? 42 : 34
@@ -42,14 +45,15 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 28 : 22
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: !dimState
 	}
 	
 	Text { // r1 c2
 	    id: boilerStatusTileRoomTemp
 	    
-	    text: i18n.number( Number( app.roomTemp ), 1 )
+	    text: app.formatValue( app.roomTemp, 1 )
+	    opacity: valueOpacity
 	    anchors {
 		baseline: parent.top
 		baselineOffset: isNxt ? 42 : 34
@@ -60,14 +64,15 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 28 : 22
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: !dimState
 	} 
 	
 	Text { // r2 c1
 	    id: boilerStatusTileBoilerSetpoint
 	    
-	    text: i18n.number( Number( app.boilerSetpoint ), 1 )
+	    text: app.formatValue( app.boilerSetpoint, 1 )
+	    opacity: valueOpacity
 	    anchors {
 		baseline: parent.top
 		baselineOffset: isNxt ? 86 : 69
@@ -78,14 +83,15 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 28 : 22
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: !dimState
 	}
 	
 	Text { // r2 c2
 	    id: boilerStatusTileBoilerOutTemp
 	    
-	    text: i18n.number( Number( app.boilerOutTemp ), 1 )
+	    text: app.formatValue( app.boilerOutTemp, 1 )
+	    opacity: valueOpacity
 	    anchors {
 		baseline: parent.top
 		baselineOffset: isNxt ? 86 : 69
@@ -96,14 +102,15 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 28 : 22
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: !dimState
 	}
 
 	Text { // r3 c2
 	    id: boilerStatusTileBoilerInTemp
 	    
-	    text: i18n.number( Number( app.boilerInTemp ), 1 )
+	    text: app.formatValue( app.boilerInTemp, 1 )
+	    opacity: valueOpacity
 	    anchors {
 		baseline: parent.top
 		baselineOffset: isNxt ? 130 : 104
@@ -114,7 +121,7 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 28 : 22
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: !dimState
 	}
 	
@@ -122,7 +129,8 @@ Tile {
 	Text { // r5 c2
 	    id: boilerStatusTileBoilerPressure
 	    
-	    text: i18n.number( Number( app.boilerPressure ), 1 )
+	    text: app.formatValue( app.boilerPressure, 1 )
+	    opacity: valueOpacity
 	    anchors {
 		baseline: parent.top
 		baselineOffset: isNxt ? 130 : 104
@@ -133,7 +141,7 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 28 : 22
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: !dimState
 	}
 	
@@ -141,18 +149,19 @@ Tile {
 	Text { // r5 c1
 	    id: boilerStatusTileRelModLevel
 	    
-	    text: i18n.number( Number( app.boilerModulationLevel ), 0 )
+	    text: app.formatValue( app.boilerModulationLevel, 0 )
+	    opacity: valueOpacity
 	    anchors {
 		baseline: parent.top
-		baselineOffset: isNxt ? 180 : 139
+		baselineOffset: isNxt ? 174 : 139
 		right: parent.right
-		rightMargin: isNxt ? 186 : 146
+		rightMargin: isNxt ? 186 : 145
 	    }
 	    font {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 28 : 22
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: !dimState
 	}
 
@@ -174,7 +183,7 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 23 : 18
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: !dimState
 	}
 	
@@ -193,7 +202,7 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 23 : 18
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: !dimState
 	}
 	
@@ -212,7 +221,7 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 23 : 18
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: !dimState
 	}
 	
@@ -232,7 +241,7 @@ Tile {
 		pixelSize: isNxt ? 23 : 18
 	    }
 	    visible: !dimState
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	}
 	
 
@@ -250,7 +259,7 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 23 : 18
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: !dimState
    }
 
@@ -269,7 +278,7 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 23 : 18
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: !dimState
 	}
 	
@@ -287,7 +296,7 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 23 : 18
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: !dimState
 	}
 		
@@ -386,7 +395,8 @@ Tile {
 
 	Text {
 		id: boilerStatusTileDimstateText
-		text: i18n.number( Number( app.boilerPressure ), 1 )
+		text: app.formatValue( app.boilerPressure, 1 )
+	    opacity: valueOpacity
 		anchors {
 			baseline: parent.top
 			baselineOffset: isNxt ? 125 : 100
@@ -419,7 +429,8 @@ Tile {
 
 	Text {
 		id: boilerStatusTileDimstateText2
-		text: i18n.number( Number( app.boilerModulationLevel ), 0 )
+		text: app.formatValue( app.boilerModulationLevel, 0 )
+	    opacity: valueOpacity
 		anchors {
 			baseline: parent.top
 			baselineOffset: isNxt ? 125 : 100
@@ -436,11 +447,11 @@ Tile {
 
 	Text {
 		id: boilerStatusTileDimstateTextUnit2
-		text: "   %"
+		text: " %"
 		anchors {
 			baseline: parent.top
 			baselineOffset: isNxt ? 125 : 100
-			left: boilerStatusTileDimstateText.right
+			left: boilerStatusTileDimstateText2.right
 		}
 		font {
 			family: qfont.regular.name
@@ -454,7 +465,7 @@ Tile {
 	Text {
 	    id: boilerStatusTileBoilerInTemplabelDim
 	    
-	    text: "In:"
+	    text: qsTr("In:")
 	    anchors {
 		baseline: parent.bottom
 		left: parent.left
@@ -465,13 +476,14 @@ Tile {
 		pixelSize: isNxt ? 19 : 15
 	    }
 	    visible: dimState
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	}
 
 	Text { 
 	    id: boilerStatusTileBoilerInTempDim
 	    
-	    text: i18n.number( Number( app.boilerInTemp ), 1 )
+	    text: app.formatValue( app.boilerInTemp, 1 )
+	    opacity: valueOpacity
 	    anchors {
 		baseline: parent.bottom
 		left: boilerStatusTileBoilerInTemplabelDim.right
@@ -481,7 +493,7 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 19 : 15
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: dimState
 	}
 
@@ -499,7 +511,7 @@ Tile {
 		pixelSize: isNxt ? 19 : 15
 	    }
 	    visible: dimState
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	}
 
 	Text {
@@ -516,13 +528,14 @@ Tile {
 		pixelSize: isNxt ? 19 : 15
 	    }
 	    visible: dimState
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	}
 
 	Text { 
 	    id: boilerStatusTileBoilerOutTempDim
 	    
-	    text: i18n.number( Number( app.boilerOutTemp ), 1 )
+	    text: app.formatValue( app.boilerOutTemp, 1 )
+	    opacity: valueOpacity
 	    anchors {
 		baseline: parent.bottom
 		right: boilerStatusTileBoilerOutTempUnitDim.left
@@ -532,14 +545,14 @@ Tile {
 		family: qfont.regular.name
 		pixelSize: isNxt ? 19 : 15
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	    visible: dimState
 	}
 
 	Text {
 	    id: boilerStatusTileBoilerOutTemplabelDim
 	    
-	    text: "Uit:"
+	    text: qsTr("Uit:")
 	    anchors {
 		baseline: parent.bottom
 		right: boilerStatusTileBoilerOutTempDim.left
@@ -550,7 +563,7 @@ Tile {
 		pixelSize: isNxt ? 19 : 15
 	    }
 	    visible: dimState
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	}
 	
 
