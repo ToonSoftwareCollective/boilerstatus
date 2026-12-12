@@ -4,19 +4,18 @@ import qb.components 1.0
 /*
  * Tile for showing boiler burner minutes of today 
  * usefull for Spanish users without gas meter.
+ * The Toon logs burner minutes once an hour, so the value can be up to an hour behind.
  *
  */
 
 Tile {
     id: boilerBurnerMinutesTile
     
-    property bool dimState: screenStateController.dimmedColors
-	
 
 	Text {
 	    id: burnerLabel
 	    
-	    text: "Boiler burning today:"
+	    text: qsTr("Boiler burning today:")
 	    anchors {
 		top: parent.top
 		left: parent.left
@@ -27,13 +26,13 @@ Tile {
 		family: qfont.bold.name
 		pixelSize: isNxt ? 24 : 18
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	}
 
 	Text { 
 	    id: burnerMinutes
 	    
-	    text: i18n.number( Number( app.boilerBurnerMinutesNow - app.boilerBurnerMinutesDayStart ), 0 ) + " min"
+	    text: app.formatValue( app.boilerBurnerMinutesToday, 0 ) + " " + qsTr("min")
 	    anchors {
 		top: burnerLabel.bottom
 		topMargin: isNxt ? 12 : 15
@@ -44,6 +43,6 @@ Tile {
 		family: qfont.bold.name
 		pixelSize: isNxt ? 24 : 18
 	    }
-	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
+	    color: (typeof dimmableColors !== 'undefined') ? dimmableColors.clockTileColor : colors.clockTileColor
 	}
 }
