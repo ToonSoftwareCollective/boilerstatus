@@ -181,6 +181,11 @@ App {
 		xhr.send();
 	}
 
+	/* the Toon logs 0 for a temperature the boiler does not report: treat it as "no value" */
+	function boilerTempOrNaN(value) {
+		return value > 0 ? value : NaN;
+	}
+
 	function setBoilerParameter(variableName, value) {
 		switch(variableName) {
 			case "boilerSetpoint":
@@ -196,10 +201,10 @@ App {
 				roomTemp = value;
 				break;
 			case "boilerOutTemp":
-				boilerOutTemp = value;
+				boilerOutTemp = boilerTempOrNaN(value);
 				break;
 			case "boilerInTemp":
-				boilerInTemp = value;
+				boilerInTemp = boilerTempOrNaN(value);
 				break;
 			case "boilerBurnerMinutesNow":
 				boilerBurnerMinutesNow = value;

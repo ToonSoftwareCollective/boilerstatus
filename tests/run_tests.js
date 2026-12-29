@@ -149,6 +149,21 @@ test("unknown logger, empty answer and invalid JSON keep the old value", () => {
 	assert.strictEqual(data.dataStale, true);
 });
 
+test("a boiler temperature of 0 means not reported: shown as - and written as null", () => {
+	const app = makeApp(function(url) {
+		if (url.indexOf("thermstat_boilerRetTemp") >= 0) return rrd({ "30-11-2026 18:00:00": "0.00" });
+		return healthy(url);
+	}, evening);
+	app.boilerInTemp = 40;
+	app.refreshBoilerValues(); app.respondAll();
+	assert.strictEqual(app.formatValue(app.boilerInTemp, 1), "-");
+	assert.strictEqual(app.boilerOutTemp, 56);
+	const data = JSON.parse(app.writes[0].body);
+	assert.strictEqual(data.boilerInTemp, null);
+	assert.strictEqual(data.boilerOutTemp, 56);
+	assert.strictEqual(data.boilerModulationLevel, 37);
+});
+
 test("a hanging request is aborted on the next round", () => {
 	const app = makeApp(healthy, evening);
 	app.refreshBoilerValues();
